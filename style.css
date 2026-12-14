@@ -1,0 +1,190 @@
+/* 시우게임즈 — 「전학생 키우기」 화면 스타일(굵은 검은 외곽선, 평면 색, 노랑·남색, 망점) */
+:root{
+  --ink:#000;
+  --text:#20242f;
+  --sub:#5b6170;
+  --navy:#1d2b64;
+  --navy-deep:#141f4a;
+  --yellow:#ffd23f;
+  --paper:#fff;
+  --mist:#f2f3f6;
+  --rule:#d9dce3;
+  --todo-bg:#ffe3e3;
+  --todo-ink:#9b1c1c;
+  --u:3px; /* 도트 한 칸 크기 */
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;display:flex;flex-direction:column;
+  background:var(--paper);color:var(--text);
+  font-family:"Pretendard Variable","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere;
+}
+a{color:var(--navy);text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--navy);outline-offset:3px;border-radius:2px}
+.nb{display:inline-block}
+.display{font-family:"Black Han Sans","Pretendard",sans-serif;font-weight:400}
+main{flex:1;width:100%}
+.in{max-width:1180px;margin:0 auto;padding-left:24px;padding-right:24px}
+
+/* 머리 */
+.site-head{background:var(--paper);border-bottom:4px solid var(--ink)}
+.site-head .in{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.mark{color:var(--ink);text-decoration:none;display:flex;align-items:baseline;gap:8px}
+.mark b{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:24px;line-height:1}
+.mark small{font-weight:800;font-size:11px;letter-spacing:.12em;color:var(--navy)}
+.site-nav{display:flex;gap:24px;font-weight:700;font-size:15px}
+.site-nav a{color:var(--ink);text-decoration:none}
+.site-nav a:hover{text-decoration:underline;text-decoration-thickness:2px}
+
+/* 첫 화면 */
+.hero{position:relative;overflow:hidden;background:var(--yellow);border-bottom:4px solid var(--ink)}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(var(--navy) 1.7px,transparent 2px);
+  background-size:12px 12px;opacity:.2;
+  -webkit-mask-image:linear-gradient(100deg,transparent 30%,#000 85%);
+          mask-image:linear-gradient(100deg,transparent 30%,#000 85%);
+}
+.hero .in{position:relative;display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:40px;align-items:end;min-height:560px}
+.hero-copy{align-self:center;padding:56px 0}
+.sticker{
+  display:inline-block;transform:rotate(-3deg);
+  background:var(--paper);border:3px solid var(--ink);border-radius:8px;box-shadow:3px 3px 0 var(--ink);
+  padding:3px 12px;font-weight:800;font-size:14px;margin-bottom:22px;
+}
+.logo{
+  margin:0;font-size:96px;line-height:.98;color:#fff;
+  -webkit-text-stroke:3px var(--ink);paint-order:stroke fill;
+  text-shadow:0 7px 0 var(--navy),0 8px 0 var(--ink);
+}
+.logo span{display:block}
+.logo span + span{margin-left:.42em}
+.lead{margin:26px 0 0;font-size:18px;font-weight:700;color:var(--ink);line-height:1.6}
+
+/* 승급 계단: 단마다 발 중심을 단 가운데에 맞추고, 5차 칼은 단 밖으로 나가게 둔다 */
+.stage{display:flex;align-items:flex-end;justify-content:flex-end;margin-right:calc(var(--u) * 37 - 48px)}
+.step{position:relative;display:flex;flex-direction:column;align-items:flex-start;width:calc(var(--u) * var(--sw))}
+.step img{
+  display:block;image-rendering:pixelated;image-rendering:crisp-edges;max-width:none;
+  width:calc(var(--u) * var(--w));height:auto;margin:0 0 -2px calc(var(--u) * (var(--sw) / 2 - var(--fx)));
+}
+.s1{--w:76;--fx:38;--sw:64;z-index:1}
+.s2{--w:76;--fx:40.5;--sw:64;z-index:2}
+.s5{--w:117;--fx:36.5;--sw:86;z-index:3}
+.block{
+  width:100%;background:var(--navy);border:4px solid var(--ink);border-bottom:0;
+  color:#fff;text-align:center;padding:14px 6px 0;
+}
+.step + .step .block{border-left:0}
+.block b{display:block;font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:26px;line-height:1;color:var(--yellow)}
+.block span{display:block;margin-top:6px;font-weight:700;font-size:14px;line-height:1.3}
+.s1 .block{height:84px}
+.s2 .block{height:150px}
+.s5 .block{height:216px}
+
+/* 게임 소개 */
+.game{background:var(--navy);color:#fff;border-bottom:4px solid var(--ink)}
+.game .in{padding-top:64px;padding-bottom:72px}
+.game h2{margin:0;font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:38px;line-height:1.25}
+.game .in > p{margin:12px 0 0;max-width:36em;color:#d6dbf0;font-size:17px}
+.clubs{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px}
+.club{border-top:4px solid var(--yellow);padding-top:16px}
+.club h3{margin:0 0 6px;display:flex;align-items:center;gap:10px;font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:30px;line-height:1.1;color:var(--yellow)}
+.club .tag{font-family:"Pretendard",sans-serif;font-weight:800;font-size:13px;color:#fff;border:2px solid #fff;border-radius:6px;padding:1px 7px;line-height:1.3}
+.club p{margin:0;color:#d6dbf0}
+.ladder{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);position:relative}
+.ladder::before{content:"";position:absolute;left:8%;right:8%;top:19px;height:4px;background:var(--yellow)}
+.ladder li{position:relative;text-align:center;font-weight:700;font-size:15px;color:#fff}
+.ladder li i{
+  display:grid;place-items:center;width:42px;height:42px;margin:0 auto 10px;font-style:normal;
+  background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:50%;
+  font-family:"Black Han Sans",sans-serif;font-size:17px;
+}
+.ladder li:last-child i{background:var(--yellow)}
+.ladder li:first-child i{width:24px;height:24px;margin-top:9px;margin-bottom:19px;border-width:3px}
+
+/* 회사·문의 */
+.studio .in{padding-top:64px;padding-bottom:80px;display:grid;grid-template-columns:1.1fr 1fr;gap:56px}
+.studio h2{margin:0 0 10px;font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:30px;color:var(--ink)}
+.studio p{margin:0;max-width:30em}
+.mailbox{border:4px solid var(--ink);border-radius:14px;padding:22px 24px;box-shadow:6px 6px 0 var(--yellow)}
+.mailbox h2{font-size:22px;margin-bottom:4px}
+.mailbox a{font-size:26px;font-weight:800;text-decoration:none;color:var(--navy);word-break:break-all}
+.mailbox a:hover{text-decoration:underline}
+.mailbox p{margin-top:6px;color:var(--sub);font-size:15px}
+
+/* 문서(처리방침·삭제 안내) */
+.doc{max-width:760px;margin:0 auto;padding:48px 24px 80px}
+.doc h1{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:40px;line-height:1.2;color:var(--ink);margin:0 0 10px}
+.doc .meta{margin:0 0 28px;color:var(--sub);font-size:15px}
+.doc h2{font-size:19px;color:var(--navy);margin:40px 0 8px;padding-top:10px;border-top:2px solid var(--ink);scroll-margin-top:16px}
+.doc h3{font-size:16px;margin:22px 0 4px;color:var(--ink)}
+.doc p{margin:8px 0}
+.doc ul{margin:8px 0;padding-left:22px}
+.doc li{margin:3px 0}
+.toc{background:var(--mist);border-radius:12px;padding:16px 20px;margin:0 0 8px}
+.toc ol{margin:0;padding-left:22px;columns:2;column-gap:28px;font-size:15px}
+.toc li{break-inside:avoid}
+.toc a{text-decoration:none}
+.toc a:hover{text-decoration:underline}
+.tbl{overflow-x:auto;margin:12px 0}
+.doc table{width:100%;border-collapse:collapse;font-size:15px;min-width:540px}
+.doc table.narrow{min-width:0}
+.doc th,.doc td{border:1px solid var(--rule);padding:9px 11px;text-align:left;vertical-align:top}
+.doc th{background:var(--mist);font-weight:700;white-space:nowrap}
+.note{color:var(--sub);font-size:14.5px}
+.box{border:3px solid var(--ink);border-radius:12px;padding:16px 18px;margin:14px 0;background:var(--paper);box-shadow:4px 4px 0 var(--yellow)}
+.box b{color:var(--ink)}
+.mail{font-weight:700}
+.todo{background:var(--todo-bg);color:var(--todo-ink);border-radius:4px;padding:0 5px;font-weight:700;font-size:.92em}
+
+/* 발 */
+.site-foot{background:var(--navy-deep);color:#aab2d0;font-size:13px;line-height:1.8}
+.site-foot .in{padding-top:28px;padding-bottom:40px}
+.foot-links{display:flex;flex-wrap:wrap;gap:6px 22px;margin-bottom:14px;font-size:14px}
+.foot-links a{color:#fff;text-decoration:none}
+.foot-links a:hover{text-decoration:underline}
+.foot-links a.pp{color:var(--yellow);font-weight:800}
+.biz{display:flex;flex-wrap:wrap;gap:0 18px}
+.biz > span{white-space:nowrap}
+.biz a{color:#d6dbf0}
+.copy{margin-top:12px}
+
+@media (max-width:1260px){
+  :root{--u:2px}
+  .stage{margin-right:calc(var(--u) * 37 - 10px)}
+  .logo{font-size:80px}
+  .block b{font-size:22px}
+  .s1 .block{height:74px}.s2 .block{height:128px}.s5 .block{height:182px}
+}
+@media (max-width:760px){
+  :root{--u:1.4px}
+  .site-nav{gap:16px}
+  .mark small{display:none}
+  .hero .in{grid-template-columns:1fr;min-height:0;gap:8px}
+  .hero-copy{padding:36px 0 0}
+  .logo{font-size:64px;-webkit-text-stroke:2.5px var(--ink);text-shadow:0 5px 0 var(--navy),0 6px 0 var(--ink)}
+  .lead{font-size:16px;margin-top:20px}
+  .stage{margin-right:calc(var(--u) * 37 - 16px)}
+  .block{padding-top:10px}
+  .block b{font-size:20px}
+  .block span{font-size:12px}
+  .s1 .block{height:56px}.s2 .block{height:96px}.s5 .block{height:136px}
+  .game .in{padding-top:48px;padding-bottom:56px}
+  .game h2{font-size:30px}
+  .clubs{grid-template-columns:1fr}
+  .ladder{grid-template-columns:1fr;gap:12px;margin-top:36px}
+  .ladder::before{left:19px;right:auto;top:8px;bottom:8px;width:4px;height:auto}
+  .ladder li{display:flex;align-items:center;gap:14px;text-align:left}
+  .ladder li i{margin:0}
+  .ladder li:first-child i{margin:0 9px}
+  .clubs{gap:28px}
+  .studio .in{grid-template-columns:1fr;gap:32px;padding-top:48px;padding-bottom:56px}
+  .mailbox a{font-size:21px}
+  .doc{padding:32px 16px 64px}
+  .doc h1{font-size:32px}
+  .toc ol{columns:1}
+  .biz > span{white-space:normal}
+}
