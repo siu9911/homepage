@@ -42,7 +42,7 @@
     <tr><td>게임 이용 (필수)</td><td>게임 회원번호, 로그인 연동 계정의 식별값 <span class="todo">[로그인 방식 확정 후: 예) Google Play 게임즈 ID]</span>, 닉네임, 게임 진행·재화·아이템 기록</td><td>게임 시작과 이용 중 자동 생성</td></tr>
     <tr><td>자동 수집 (필수)</td><td>접속 기록, 접속 IP 주소, 기기 정보(기종, 운영체제 버전, 기기 식별값), 오류 기록</td><td>게임 이용 중 자동 수집</td></tr>
     <tr><td>결제 시</td><td>주문번호, 구매 상품, 결제 시각, 결제 상태<br><span class="note">카드 번호 등 결제 수단 정보는 Google이 처리하며 회사는 받지 않습니다.</span></td><td>Google Play 결제 결과로 전달</td></tr>
-    <tr><td>광고 시청 시</td><td>광고 식별자(ADID), 광고 시청 기록</td><td>광고 모듈을 통해 자동 수집</td></tr>
+    <tr><td>광고 시청 시</td><td>광고 식별자(ADID), 접속 IP 주소, 기기 정보, 앱 이용·오류 기록, 광고 시청 기록</td><td>광고 모듈을 통해 자동 수집</td></tr>
     <tr><td>채팅 이용 시</td><td>채팅 내용</td><td>이용자가 직접 입력</td></tr>
     <tr><td>문의 시</td><td>이메일 주소, 문의 내용, (필요 시) 게임 회원번호와 닉네임</td><td>이용자가 이메일로 보냄</td></tr>
   </table></div>
@@ -79,7 +79,7 @@
     <tr><th>수탁자</th><th>위탁 업무</th></tr>
     <tr><td><span class="todo">[서버 업체 확정 후 기재]</span></td><td>게임 서버 운영과 게임 기록 저장</td></tr>
     <tr><td>Google LLC</td><td>인앱 결제 처리 (Google Play 결제)</td></tr>
-    <tr><td><span class="todo">[광고 업체 확정 후 기재, 예: Google LLC(AdMob)]</span></td><td>보상형 광고 게재</td></tr>
+    <tr><td>Google LLC(AdMob)</td><td>보상형 광고 게재</td></tr>
   </table></div>
 
   <h2 id="s8">8. 개인정보의 국외 이전</h2>
@@ -87,7 +87,7 @@
   <div class="tbl"><table class="grid">
     <tr><th>받는 자 (연락처)</th><th>국가</th><th>이전 항목</th><th>목적·보유 기간</th><th>시기·방법</th></tr>
     <tr><td><span class="todo">[서버 업체·연락처]</span></td><td><span class="todo">[서버 위치 국가]</span></td><td>2번의 게임 이용·자동 수집 항목</td><td>게임 서버 운영, 계정 삭제 시까지</td><td>게임 이용 시 네트워크로 전송</td></tr>
-    <tr><td>Google LLC (<span class="todo">[개인정보 문의처]</span>)</td><td>미국</td><td>결제 항목, 광고 식별자, 광고 시청 기록</td><td>결제 처리·광고 게재, 각 회사 방침에 따름</td><td>결제·광고 시청 시 네트워크로 전송</td></tr>
+    <tr><td>Google LLC (<span class="todo">[개인정보 문의처]</span>)</td><td>미국</td><td>결제 항목, 2번의 광고 시청 시 항목</td><td>결제 처리·광고 게재, 각 회사 방침에 따름</td><td>결제·광고 시청 시 네트워크로 전송</td></tr>
   </table></div>
 
   <h2 id="s9">9. 광고 식별자 등 자동 수집 장치와 거부 방법</h2>
